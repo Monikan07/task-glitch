@@ -25,7 +25,8 @@ export default function TaskTable({ tasks, onAdd, onUpdate, onDelete }: Props) {
     setEditing(null);
     setOpenForm(true);
   };
-  const handleEditClick = (task: Task) => {
+  const handleEditClick = (event: any, task: Task) => {
+    if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
     setEditing(task);
     setOpenForm(true);
   };
@@ -85,12 +86,19 @@ export default function TaskTable({ tasks, onAdd, onUpdate, onDelete }: Props) {
                   <TableCell align="right">
                     <Stack direction="row" spacing={1} justifyContent="flex-end">
                       <Tooltip title="Edit">
-                        <IconButton onClick={() => handleEditClick(t)} size="small">
+                        <IconButton onClick={event => handleEditClick(event, t)} size="small">
                           <EditIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
                       <Tooltip title="Delete">
-                        <IconButton onClick={() => onDelete(t.id)} size="small" color="error">
+                        <IconButton
+                          onClick={event => {
+                            if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+                            onDelete(t.id);
+                          }}
+                          size="small"
+                          color="error"
+                        >
                           <DeleteIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
